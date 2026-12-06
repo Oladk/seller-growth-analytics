@@ -42,5 +42,12 @@ for sql_file in sorted(Path("sql", "04_exports").glob("*.sql")):
     con.execute(sql_file.read_text(encoding="utf-8"))
     print(f"\nran {sql_file}")
 
+# Two analysis results are also exported for the report (cohorts and seller segments).
+# They are read from sql/03_analyses, so the logic lives in one place.
+for name, export in [("q3_seller_cohorts", "seller_cohorts"), ("q6_seller_rfm", "seller_rfm")]:
+    query = Path("sql", "03_analyses", f"{name}.sql").read_text(encoding="utf-8").strip().rstrip(";")
+    con.execute(f"COPY ({query}\n) TO 'data/exports/{export}.parquet' (FORMAT parquet)")
+    print(f"exported {name} to data/exports/{export}.parquet")
+
 con.close()
 print("\nPipeline finished.")

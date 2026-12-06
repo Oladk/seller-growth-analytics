@@ -60,7 +60,7 @@ SELECT
     DATE_DIFF('day', CAST(o.estimated_delivery_at AS DATE), CAST(o.delivered_at AS DATE)) AS delay_days,
     CAST(o.delivered_at AS DATE) > CAST(o.estimated_delivery_at AS DATE) AS is_late,
     -- 1 for the customer's first order, 2 for the second, and so on
-    ROW_NUMBER() OVER (PARTITION BY c.customer_unique_id ORDER BY o.purchased_at)  AS customer_order_number
+    ROW_NUMBER() OVER (PARTITION BY c.customer_unique_id ORDER BY o.purchased_at, o.order_id) AS customer_order_number
 FROM staging.stg_orders AS o
 JOIN staging.stg_customers AS c USING (customer_id)
 LEFT JOIN items        AS i  USING (order_id)

@@ -11,4 +11,4 @@ SELECT
 FROM marts.fct_seller_funnel
 WHERE contact_month >= DATE '2018-01-01'
 GROUP BY origin
-ORDER BY contracts DESC;
+ORDER BY contracts DESC, origin;

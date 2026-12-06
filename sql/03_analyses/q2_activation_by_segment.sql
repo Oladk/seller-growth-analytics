@@ -18,4 +18,4 @@ UNION ALL
 SELECT 'lead_type', lead_type, COUNT(*), SUM(activated_90d),
        ROUND(100.0 * SUM(activated_90d) / COUNT(*), 1)
 FROM observed GROUP BY lead_type
-ORDER BY dimension, sellers DESC;
+ORDER BY dimension, sellers DESC, value;

@@ -15,4 +15,4 @@ FROM staging.stg_order_items AS i
 LEFT JOIN paid AS p USING (order_id)
 GROUP BY i.order_id
 HAVING ABS(COALESCE(MAX(p.amount_paid), 0) - SUM(i.price + i.freight_value)) > 1   -- tolerance: 1 BRL
-ORDER BY ABS(gap) DESC;
+ORDER BY ABS(gap) DESC, i.order_id;

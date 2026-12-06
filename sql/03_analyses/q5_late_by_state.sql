@@ -8,4 +8,4 @@ FROM marts.fct_orders AS o, staging.params AS p
 WHERE is_delivered AND purchase_month >= p.period_start AND purchase_month < p.period_end
 GROUP BY customer_state
 HAVING COUNT(*) >= 1000
-ORDER BY late_pct DESC;
+ORDER BY late_pct DESC, customer_state;

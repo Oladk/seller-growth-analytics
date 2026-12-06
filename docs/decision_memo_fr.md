@@ -5,7 +5,7 @@
 
 ## En bref
 
-Le volume d'affaires (GMV) ne progresse plus en 2018. Le principal frein n'est pas l'acquisition de vendeurs mais leur démarrage : **moins d'un vendeur signé sur cinq fait une première vente dans ses 30 premiers jours.** Nous recommandons de tester un appel d'accompagnement des nouveaux vendeurs, et de lancer dès maintenant une campagne de relance des vendeurs « à risque ».
+Le volume d'affaires (GMV) ne progresse plus en 2018. Le frein le plus coûteux se situe après la signature, quand l'entreprise a déjà investi marketing et temps commercial pour signer le vendeur : **moins d'un vendeur signé sur cinq fait une première vente dans ses 30 premiers jours.** Nous recommandons de tester un appel d'accompagnement des nouveaux vendeurs, et de lancer dès maintenant une campagne de relance des vendeurs « à risque ».
 
 ## Ce que montrent les données
 
@@ -16,13 +16,13 @@ Le volume d'affaires (GMV) ne progresse plus en 2018. Le principal frein n'est p
 | Délai médian entre la signature et la première vente | 44 jours | Notebook 03 |
 | Vendeurs « offline » qui vendent sous 90 jours | 26,5 %, contre 63,0 % pour les gros vendeurs en ligne | Notebook 03 |
 | Part du GMV réalisée par les 10 % premiers vendeurs | 67,4 % | Notebook 05 |
-| Vendeurs « à risque » (vendaient régulièrement, plus de vente depuis environ 7 mois) | 509 vendeurs, 12,5 % du GMV | Notebook 07 |
+| Vendeurs « à risque » (vendaient régulièrement, plus de vente depuis environ 7 mois) | 499 vendeurs, 12,5 % du GMV | Notebook 07 |
 | Avis négatifs à partir de 4 jours de retard de livraison | 2 sur 3, contre moins de 1 sur 10 à l'heure | Notebook 06 |
 
 ## Décisions proposées
 
 1. **Lancer le test de l'appel « première vente »** (Seller Success, Produit) : un appel dans les 14 jours suivant la signature, avec une liste de contrôle (catalogue en ligne, photos, prix, livraison). Environ 270 vendeurs par groupe, soit à peu près 4 mois de signatures. Le plan complet est dans la fiche d'expérience.
-2. **Appeler les 509 vendeurs « à risque »**, par ordre de GMV (Seller Success). La liste est prête. Mesure du succès : part de ces vendeurs qui revendent dans les 60 jours.
+2. **Appeler les 499 vendeurs « à risque »**, par ordre de GMV (Seller Success). La liste est prête. Mesure du succès : part de ces vendeurs qui revendent dans les 60 jours.
 3. **Suivre les vendeurs activés, et pas seulement les contrats signés** (Direction, Growth, Sales). Un canal qui signe beaucoup de vendeurs qui ne vendent jamais coûte cher.
 4. **Préparer les pics de livraison** (Logistique) : les retards montent à 12 à 19 % lors du Black Friday et en février et mars, contre 1 à 8 % le reste du temps.
 

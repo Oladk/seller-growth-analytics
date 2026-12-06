@@ -14,4 +14,4 @@ SELECT
     ROUND(paid_value, 0)                                                         AS paid_value,
     ROUND(100.0 * paid_value / SUM(paid_value) OVER (PARTITION BY quarter), 1)   AS share_pct
 FROM by_quarter
-ORDER BY quarter, paid_value DESC;
+ORDER BY quarter, paid_value DESC, payment_type;

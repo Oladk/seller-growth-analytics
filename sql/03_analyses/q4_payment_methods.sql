@@ -12,4 +12,4 @@ FROM marts.fct_orders AS o, staging.params AS p
 WHERE o.is_valid_order AND o.main_payment_type IS NOT NULL
   AND o.purchase_month >= p.period_start AND o.purchase_month < p.period_end
 GROUP BY o.main_payment_type
-ORDER BY orders DESC;
+ORDER BY orders DESC, payment_type;

@@ -26,7 +26,7 @@ One short section per team: what matters to them, what we found, what we recomme
 ## Seller Success
 
 - **What matters:** getting new sellers to their first sale, and keeping good sellers.
-- **Findings:** median 44 days from contract to first sale. Offline sellers activate at 26.5% within 90 days, online_big sellers at 63.0%. 509 "At risk" sellers used to sell regularly and stopped about 7 months ago; they made 12.5% of GMV.
+- **Findings:** median 44 days from contract to first sale. Offline sellers activate at 26.5% within 90 days, online_big sellers at 63.0%. 499 "At risk" sellers used to sell regularly and stopped about 7 months ago; they made 12.5% of GMV.
 - **Recommendation:** a "first sale" call in the first 14 days (tested first, see notebook 08), and a call campaign on the "At risk" list, largest GMV first.
 - **What we need:** an owner for each list and the outcome of each call logged in the CRM. Details: [notebook 03](../notebooks/03_seller_activation.ipynb), [notebook 07](../notebooks/07_seller_segmentation.ipynb).
 

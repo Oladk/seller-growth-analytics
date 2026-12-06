@@ -9,9 +9,9 @@ ranked AS (
     SELECT
         seller_id,
         gmv,
-        ROW_NUMBER() OVER (ORDER BY gmv DESC)                                     AS seller_rank,
+        ROW_NUMBER() OVER (ORDER BY gmv DESC, seller_id)                          AS seller_rank,
         COUNT(*) OVER ()                                                          AS n_sellers,
-        SUM(gmv) OVER (ORDER BY gmv DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+        SUM(gmv) OVER (ORDER BY gmv DESC, seller_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
             / SUM(gmv) OVER ()                                                    AS cumulative_share
     FROM seller_gmv
 )

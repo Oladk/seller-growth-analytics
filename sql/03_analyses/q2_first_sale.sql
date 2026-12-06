@@ -10,4 +10,5 @@ WITH ranked_sales AS (
 )
 SELECT seller_id, order_id AS first_order_id, purchased_at AS first_sale_at
 FROM ranked_sales
-WHERE sale_rank = 1;
+WHERE sale_rank = 1
+ORDER BY seller_id;

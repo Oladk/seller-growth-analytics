@@ -12,4 +12,4 @@ SELECT
 FROM marts.fct_seller_funnel
 WHERE is_won
 GROUP BY sr_id
-ORDER BY contracts DESC;
+ORDER BY contracts DESC, sr_id;   -- sr_id breaks ties, so the order is the same on every run

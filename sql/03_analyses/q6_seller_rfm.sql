@@ -13,9 +13,10 @@ WITH seller_stats AS (
 scored AS (
     SELECT
         *,
-        NTILE(5) OVER (ORDER BY recency_days DESC) AS r_score,   -- 5 = sold most recently
-        NTILE(5) OVER (ORDER BY frequency)         AS f_score,   -- 5 = most orders
-        NTILE(5) OVER (ORDER BY monetary)          AS m_score    -- 5 = highest GMV
+        -- seller_id breaks ties, so the same seller always lands in the same group on every run
+        NTILE(5) OVER (ORDER BY recency_days DESC, seller_id) AS r_score,   -- 5 = sold most recently
+        NTILE(5) OVER (ORDER BY frequency, seller_id)         AS f_score,   -- 5 = most orders
+        NTILE(5) OVER (ORDER BY monetary, seller_id)          AS m_score    -- 5 = highest GMV
     FROM seller_stats
 )
 SELECT
