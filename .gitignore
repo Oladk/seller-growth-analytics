@@ -1,0 +1,14 @@
+# Raw data is downloaded with scripts/get_data.py, never committed
+data/raw/
+data/exports/
+warehouse/
+*.duckdb
+*.wal
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+kaggle.json
+# Power BI local cache
+dashboard/**/.pbi/cache.abf
+dashboard/**/.pbi/localSettings.json
+reports/seller_action_list.csv
