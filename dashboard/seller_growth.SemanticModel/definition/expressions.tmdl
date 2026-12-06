@@ -1,0 +1,5 @@
+expression DataFolder = "D:\Projets\04_Career\PORTFOLIO_REPOS\seller-growth-analytics\data\exports\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6a1f0c52-3c0e-4b8e-9d55-2b8f2f1d7a10
+	queryGroup: Parameters
+
+	annotation PBI_ResultType = Text

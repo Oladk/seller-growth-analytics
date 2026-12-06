@@ -1,0 +1,40 @@
+table seller_cohorts
+
+	measure 'Seller retention' = DIVIDE(SUM(seller_cohorts[active_sellers]), SUM(seller_cohorts[cohort_size]))
+		formatString: 0%
+
+	column cohort_month
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+	column months_since_first_sale
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: months_since_first_sale
+
+	column active_sellers
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: active_sellers
+
+	column cohort_size
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: cohort_size
+
+	column retention_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: retention_pct
+
+	partition seller_cohorts = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "seller_cohorts.parquet")),
+				    Kept = Table.SelectColumns(Source, {"cohort_month", "months_since_first_sale", "active_sellers", "cohort_size", "retention_pct"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"cohort_month", type date}, {"months_since_first_sale", Int64.Type}, {"active_sellers", Int64.Type}, {"cohort_size", Int64.Type}, {"retention_pct", type number}})
+				in
+				    Typed

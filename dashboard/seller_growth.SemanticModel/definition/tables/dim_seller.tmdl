@@ -1,0 +1,57 @@
+table dim_seller
+
+	column seller_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column seller_state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	column acquired_through_funnel
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: acquired_through_funnel
+
+	column acquisition_origin
+		dataType: string
+		summarizeBy: none
+		sourceColumn: acquisition_origin
+
+	column business_segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: business_segment
+
+	column lead_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: lead_type
+
+	column first_sale_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		summarizeBy: none
+		sourceColumn: first_sale_at
+
+	column n_orders
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: n_orders
+
+	column gmv
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: gmv
+
+	partition dim_seller = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_seller.parquet")),
+				    Kept = Table.SelectColumns(Source, {"seller_id", "seller_state", "acquired_through_funnel", "acquisition_origin", "business_segment", "lead_type", "first_sale_at", "n_orders", "gmv"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"seller_id", type text}, {"seller_state", type text}, {"acquired_through_funnel", type logical}, {"acquisition_origin", type text}, {"business_segment", type text}, {"lead_type", type text}, {"first_sale_at", type datetime}, {"n_orders", Int64.Type}, {"gmv", type number}})
+				in
+				    Typed

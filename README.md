@@ -2,7 +2,7 @@
 
 A marketplace pays to acquire small sellers, signs them, then waits for them to sell. This repository builds a SQL warehouse from the raw exports of a Brazilian marketplace (about 100,000 orders and 8,000 seller leads) and answers eight business questions, one notebook each, for the teams that would act on them.
 
-**Main finding: only 17.0% of signed sellers make a first sale within 30 days, and 43.8% within 90 days. The biggest gap in the business is between signature and first sale, not in acquisition.**
+**Main finding: only 17.0% of signed sellers make a first sale within 30 days, and 43.8% within 90 days. The costliest gap is after signature: the company has already spent marketing and sales effort to sign these sellers, and most of them bring no revenue in their first three months.**
 
 ![Activation of signed sellers at 30, 60 and 90 days](reports/figures/activation_rates.png)
 
@@ -15,16 +15,22 @@ Version française pour la direction : [note de décision](docs/decision_memo_fr
 | Business | 97,910 valid orders, 13.45M BRL of GMV, 137 BRL average basket (January 2017 to August 2018). GMV flat in 2018 | [05](notebooks/05_revenue_and_payments.ipynb) |
 | Acquisition | 13.0% of 2018 leads sign, in a median of 12 days. Search and direct traffic convert at 14% to 15%, social at 6.3% | [02](notebooks/02_acquisition_funnel.ipynb) |
 | Activation | 17.0% / 32.6% / 43.8% of signed sellers sell within 30 / 60 / 90 days. Paid search sellers activate more than organic search sellers (55.5% vs 39.9%, p = 0.004) | [03](notebooks/03_seller_activation.ipynb) |
-| Concentration | The top 10% of sellers make 67.4% of GMV. 509 "At risk" sellers, who stopped selling about 7 months ago, made 12.5% of it | [05](notebooks/05_revenue_and_payments.ipynb), [07](notebooks/07_seller_segmentation.ipynb) |
+| Concentration | The top 10% of sellers make 67.4% of GMV. 499 "At risk" sellers, who stopped selling about 7 months ago, made 12.5% of it | [05](notebooks/05_revenue_and_payments.ipynb), [07](notebooks/07_seller_segmentation.ipynb) |
 | Experience | 9.2% bad reviews on time, 67.7% to 80.2% from 4 days late | [06](notebooks/06_customer_experience.ipynb) |
 
 **Recommendations**
 
 1. **Seller Success:** test a "first sale" call in the first 14 days after signature. The test is sized: about 270 sellers per group, 4 months ([notebook 08](notebooks/08_experiment_design.ipynb), [experiment brief](docs/experiment_brief.md)).
-2. **Seller Success:** call the 509 "At risk" sellers, largest GMV first. The list is produced by notebook 07.
+2. **Seller Success:** call the 499 "At risk" sellers, largest GMV first. The list is produced by notebook 07.
 3. **Growth and Sales:** report every channel on activated sellers, not only on contracts.
 4. **Logistics:** prepare for peaks. Late deliveries reach 12% to 19% at Black Friday and in February and March, against 1% to 8% in most months.
 5. **Data Engineering:** log the steps between signature and first sale ([tracking plan](docs/tracking_plan.md)). Today 56% of signed sellers have no sale after 90 days and we cannot see where they stop.
+
+## Dashboard
+
+A four-page Power BI report (Executive, Acquisition and activation, Retention and segments, Revenue and payments) reads the Parquet exports of the warehouse. Screenshots, model and how to open it: [dashboard/](dashboard/README.md).
+
+![Power BI executive overview](dashboard/screenshots/1_executive_overview.png)
 
 ## The case
 
@@ -87,6 +93,7 @@ The same questions apply to a platform where creators sell digital products and 
 
 ```
 ├── notebooks/        8 notebooks, one per question, executed with outputs
+├── dashboard/        Power BI report (PBIP project) and screenshots
 ├── sql/
 │   ├── 00_raw/       load the CSV files with explicit types
 │   ├── 01_staging/   cleaning rules, one view per source

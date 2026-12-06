@@ -1,0 +1,59 @@
+table fct_order_items
+
+	measure 'Active sellers' = CALCULATE(DISTINCTCOUNT(fct_order_items[seller_id]), fct_order_items[is_valid_order] = TRUE())
+		formatString: #,0
+
+	measure 'Item GMV' = CALCULATE(SUM(fct_order_items[price]), fct_order_items[is_valid_order] = TRUE())
+		formatString: #,0
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_item_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column seller_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column purchase_month
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: purchase_month
+
+	column is_valid_order
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_valid_order
+
+	column price
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: price
+
+	column freight_value
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+	partition fct_order_items = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fct_order_items.parquet")),
+				    Kept = Table.SelectColumns(Source, {"order_id", "order_item_id", "seller_id", "category", "purchase_month", "is_valid_order", "price", "freight_value"}),
+				    Filtered = Table.SelectRows(Kept, each [purchase_month] >= #date(2017, 1, 1) and [purchase_month] < #date(2018, 9, 1)),
+				    Typed = Table.TransformColumnTypes(Filtered, {{"order_id", type text}, {"order_item_id", Int64.Type}, {"seller_id", type text}, {"category", type text}, {"purchase_month", type date}, {"is_valid_order", type logical}, {"price", type number}, {"freight_value", type number}})
+				in
+				    Typed

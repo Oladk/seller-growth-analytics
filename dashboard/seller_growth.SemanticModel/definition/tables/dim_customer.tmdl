@@ -1,0 +1,32 @@
+table dim_customer
+
+	column customer_unique_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column customer_state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column first_purchase_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		summarizeBy: none
+		sourceColumn: first_purchase_at
+
+	column n_valid_orders
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: n_valid_orders
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_customer.parquet")),
+				    Kept = Table.SelectColumns(Source, {"customer_unique_id", "customer_state", "first_purchase_at", "n_valid_orders"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"customer_unique_id", type text}, {"customer_state", type text}, {"first_purchase_at", type datetime}, {"n_valid_orders", Int64.Type}})
+				in
+				    Typed

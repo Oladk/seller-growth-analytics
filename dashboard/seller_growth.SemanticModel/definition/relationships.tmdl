@@ -1,0 +1,19 @@
+relationship 25571159-ff43-5308-8c28-a3eebfdc7825
+	fromColumn: fct_orders.purchase_date
+	toColumn: dim_date.date
+
+relationship b63e5d2f-84c7-5dac-8b1a-470e3c65b064
+	fromColumn: fct_order_items.order_id
+	toColumn: fct_orders.order_id
+
+relationship 591e9024-138d-5d4f-aa1a-ecee9b7042ee
+	fromColumn: fct_payments.order_id
+	toColumn: fct_orders.order_id
+
+relationship cf5812ad-2dcf-539d-98dd-057f0c0d5dd4
+	fromColumn: fct_order_items.seller_id
+	toColumn: dim_seller.seller_id
+
+relationship 6e5426b3-f23b-5e57-a244-324045e9c6bd
+	fromColumn: fct_orders.customer_unique_id
+	toColumn: dim_customer.customer_unique_id

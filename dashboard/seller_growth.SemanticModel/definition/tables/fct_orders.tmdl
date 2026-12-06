@@ -1,0 +1,138 @@
+table fct_orders
+
+	measure 'Valid orders' = CALCULATE(COUNTROWS(fct_orders), fct_orders[is_valid_order] = TRUE())
+		formatString: #,0
+
+	measure GMV = CALCULATE(SUM(fct_orders[items_value]), fct_orders[is_valid_order] = TRUE())
+		formatString: #,0
+
+	measure 'Average basket' = DIVIDE([GMV], [Valid orders])
+		formatString: #,0.00
+
+	measure Buyers = CALCULATE(DISTINCTCOUNT(fct_orders[customer_unique_id]), fct_orders[is_valid_order] = TRUE())
+		formatString: #,0
+
+	measure 'Late delivery rate' = DIVIDE( CALCULATE(COUNTROWS(fct_orders), fct_orders[is_valid_order] = TRUE(), fct_orders[is_delivered] = TRUE(), fct_orders[is_late] = TRUE()), CALCULATE(COUNTROWS(fct_orders), fct_orders[is_valid_order] = TRUE(), fct_orders[is_delivered] = TRUE()) )
+		formatString: 0.0%
+
+	measure 'Average review' = CALCULATE(AVERAGE(fct_orders[review_score]), fct_orders[is_valid_order] = TRUE())
+		formatString: 0.00
+
+	measure 'Freight share' = DIVIDE( CALCULATE(SUM(fct_orders[freight_value]), fct_orders[is_valid_order] = TRUE()), CALCULATE(SUM(fct_orders[items_value]) + SUM(fct_orders[freight_value]), fct_orders[is_valid_order] = TRUE()) )
+		formatString: 0.0%
+
+	measure 'Median hours to approval' = CALCULATE(MEDIAN(fct_orders[approval_hours]), fct_orders[is_valid_order] = TRUE())
+		formatString: #,0
+
+	measure 'Share of orders' = DIVIDE([Valid orders], CALCULATE([Valid orders], ALL(fct_orders[main_payment_type])))
+		formatString: 0.0%
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column customer_unique_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column customer_state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column order_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column is_valid_order
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_valid_order
+
+	column is_delivered
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+	column purchased_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		summarizeBy: none
+		sourceColumn: purchased_at
+
+	column purchase_month
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		sourceColumn: purchase_month
+
+	column n_items
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: n_items
+
+	column items_value
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: items_value
+
+	column freight_value
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+	column main_payment_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: main_payment_type
+
+	column max_installments
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: max_installments
+
+	column review_score
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: review_score
+
+	column approval_hours
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: approval_hours
+
+	column delivery_days
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: delivery_days
+
+	column delay_days
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: delay_days
+
+	column is_late
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_late
+
+	column purchase_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+	partition fct_orders = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fct_orders.parquet")),
+				    Kept = Table.SelectColumns(Source, {"order_id", "customer_unique_id", "customer_state", "order_status", "is_valid_order", "is_delivered", "purchased_at", "purchase_month", "n_items", "items_value", "freight_value", "main_payment_type", "max_installments", "review_score", "approval_hours", "delivery_days", "delay_days", "is_late"}),
+				    Filtered = Table.SelectRows(Kept, each [purchase_month] >= #date(2017, 1, 1) and [purchase_month] < #date(2018, 9, 1)),
+				    WithDate = Table.AddColumn(Filtered, "purchase_date", each Date.From([purchased_at]), type date),
+				    Typed = Table.TransformColumnTypes(WithDate, {{"order_id", type text}, {"customer_unique_id", type text}, {"customer_state", type text}, {"order_status", type text}, {"is_valid_order", type logical}, {"is_delivered", type logical}, {"purchased_at", type datetime}, {"purchase_month", type date}, {"n_items", Int64.Type}, {"items_value", type number}, {"freight_value", type number}, {"main_payment_type", type text}, {"max_installments", Int64.Type}, {"review_score", Int64.Type}, {"approval_hours", Int64.Type}, {"delivery_days", Int64.Type}, {"delay_days", Int64.Type}, {"is_late", type logical}, {"purchase_date", type date}})
+				in
+				    Typed

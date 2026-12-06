@@ -1,0 +1,66 @@
+table seller_rfm
+
+	measure Sellers = COUNTROWS(seller_rfm)
+		formatString: #,0
+
+	measure 'Share of sellers' = DIVIDE(COUNTROWS(seller_rfm), CALCULATE(COUNTROWS(seller_rfm), ALL(seller_rfm)))
+		formatString: 0.0%
+
+	measure 'Share of GMV' = DIVIDE(SUM(seller_rfm[monetary]), CALCULATE(SUM(seller_rfm[monetary]), ALL(seller_rfm)))
+		formatString: 0.0%
+
+	measure 'Median days since last sale' = MEDIAN(seller_rfm[recency_days])
+		formatString: #,0
+
+	measure 'Median orders' = MEDIAN(seller_rfm[frequency])
+		formatString: #,0
+
+	column seller_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column recency_days
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: recency_days
+
+	column frequency
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: frequency
+
+	column monetary
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: monetary
+
+	column r_score
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: r_score
+
+	column f_score
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: f_score
+
+	column m_score
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: m_score
+
+	column segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: segment
+
+	partition seller_rfm = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "seller_rfm.parquet")),
+				    Kept = Table.SelectColumns(Source, {"seller_id", "recency_days", "frequency", "monetary", "r_score", "f_score", "m_score", "segment"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"seller_id", type text}, {"recency_days", Int64.Type}, {"frequency", Int64.Type}, {"monetary", type number}, {"r_score", Int64.Type}, {"f_score", Int64.Type}, {"m_score", Int64.Type}, {"segment", type text}})
+				in
+				    Typed
