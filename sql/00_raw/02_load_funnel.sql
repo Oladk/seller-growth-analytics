@@ -1,4 +1,4 @@
--- RAW LAYER: marketing funnel (qualified leads and closed deals).
+-- COUCHE BRUTE : entonnoir marketing (leads qualifiés et contrats signés).
 CREATE SCHEMA IF NOT EXISTS raw;
 
 CREATE OR REPLACE TABLE raw.marketing_qualified_leads AS

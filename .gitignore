@@ -1,4 +1,4 @@
-# Raw data is downloaded with scripts/get_data.py, never committed
+# Les données brutes sont téléchargées par scripts/get_data.py, jamais commitées
 data/raw/
 data/exports/
 warehouse/
@@ -8,7 +8,7 @@ warehouse/
 __pycache__/
 .ipynb_checkpoints/
 kaggle.json
-# Power BI local cache
+# Cache local de Power BI
 dashboard/**/.pbi/cache.abf
 dashboard/**/.pbi/localSettings.json
-reports/seller_action_list.csv
+reports/liste_actions_vendeurs.csv

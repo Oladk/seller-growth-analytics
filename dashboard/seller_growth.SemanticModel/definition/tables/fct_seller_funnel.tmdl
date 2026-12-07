@@ -1,34 +1,46 @@
 table fct_seller_funnel
 
-	measure Leads = COUNTROWS(fct_seller_funnel)
+	measure 'Leads 2018' = CALCULATE(COUNTROWS(fct_seller_funnel), fct_seller_funnel[contact_month] >= DATE(2018, 1, 1))
 		formatString: #,0
 
-	measure Contracts = CALCULATE(COUNTROWS(fct_seller_funnel), fct_seller_funnel[is_won] = TRUE())
+	measure 'Contrats 2018' = CALCULATE(COUNTROWS(fct_seller_funnel), fct_seller_funnel[contact_month] >= DATE(2018, 1, 1), fct_seller_funnel[is_won] = TRUE())
 		formatString: #,0
 
-	measure 'Lead to contract rate' = DIVIDE([Contracts], [Leads])
+	measure 'Conversion 2018' = DIVIDE([Contrats 2018], [Leads 2018])
 		formatString: 0.0%
 
-	measure 'Leads 2018' = CALCULATE([Leads], fct_seller_funnel[contact_month] >= DATE(2018, 1, 1))
+	measure 'Jours médians jusqu''au contrat (2018)' = CALCULATE(MEDIAN(fct_seller_funnel[days_to_close]), fct_seller_funnel[is_won] = TRUE(), fct_seller_funnel[contact_month] >= DATE(2018, 1, 1))
 		formatString: #,0
 
-	measure 'Contracts 2018' = CALCULATE([Contracts], fct_seller_funnel[contact_month] >= DATE(2018, 1, 1))
+	measure 'Vendeurs suivis' = CALCULATE(COUNTROWS(fct_seller_funnel), fct_seller_funnel[is_won] = TRUE(), fct_seller_funnel[observed_days] >= 120, KEEPFILTERS(NOT ISBLANK(fct_seller_funnel[days_to_first_sale])), KEEPFILTERS(fct_seller_funnel[days_to_first_sale] <= 120))
 		formatString: #,0
 
-	measure 'Conversion 2018' = DIVIDE([Contracts 2018], [Leads 2018])
+	measure 'Vente en 30 jours' = DIVIDE(CALCULATE([Vendeurs suivis], KEEPFILTERS(fct_seller_funnel[days_to_first_sale] <= 30)), [Vendeurs suivis])
 		formatString: 0.0%
 
-	measure 'Median days to close' = CALCULATE(MEDIAN(fct_seller_funnel[days_to_close]), fct_seller_funnel[is_won] = TRUE())
-		formatString: #,0
-
-	measure 'Activation 30d' = DIVIDE( CALCULATE(COUNTROWS(fct_seller_funnel), fct_seller_funnel[window_30_observed] = TRUE(), NOT ISBLANK(fct_seller_funnel[days_to_first_sale]), fct_seller_funnel[days_to_first_sale] <= 30), CALCULATE(COUNTROWS(fct_seller_funnel), fct_seller_funnel[window_30_observed] = TRUE()) )
+	measure 'Vente en 60 jours' = DIVIDE(CALCULATE([Vendeurs suivis], KEEPFILTERS(fct_seller_funnel[days_to_first_sale] <= 60)), [Vendeurs suivis])
 		formatString: 0.0%
 
-	measure 'Activation 60d' = DIVIDE( CALCULATE(COUNTROWS(fct_seller_funnel), fct_seller_funnel[window_60_observed] = TRUE(), NOT ISBLANK(fct_seller_funnel[days_to_first_sale]), fct_seller_funnel[days_to_first_sale] <= 60), CALCULATE(COUNTROWS(fct_seller_funnel), fct_seller_funnel[window_60_observed] = TRUE()) )
+	measure 'Vente en 90 jours' = DIVIDE(CALCULATE([Vendeurs suivis], KEEPFILTERS(fct_seller_funnel[days_to_first_sale] <= 90)), [Vendeurs suivis])
 		formatString: 0.0%
 
-	measure 'Activation 90d' = DIVIDE( CALCULATE(COUNTROWS(fct_seller_funnel), fct_seller_funnel[window_90_observed] = TRUE(), NOT ISBLANK(fct_seller_funnel[days_to_first_sale]), fct_seller_funnel[days_to_first_sale] <= 90), CALCULATE(COUNTROWS(fct_seller_funnel), fct_seller_funnel[window_90_observed] = TRUE()) )
+	measure 'Jours médians jusqu''à la première vente' = CALCULATE(MEDIAN(fct_seller_funnel[days_to_first_sale]), fct_seller_funnel[is_won] = TRUE(), fct_seller_funnel[observed_days] >= 120, KEEPFILTERS(NOT ISBLANK(fct_seller_funnel[days_to_first_sale])), KEEPFILTERS(fct_seller_funnel[days_to_first_sale] <= 120))
+		formatString: #,0.0
+
+	measure 'Vente en 30 jours, groupes de 20 vendeurs ou plus' = IF([Vendeurs suivis] >= 20, [Vente en 30 jours])
 		formatString: 0.0%
+
+	measure 'Couleur conversion' = IF([Conversion 2018] < 0.5 * CALCULATE([Conversion 2018], REMOVEFILTERS(fct_seller_funnel[Canal])), "#C8323F", "#C7CCD3")
+
+	measure 'Couleur type de lead' = SWITCH(SELECTEDVALUE(fct_seller_funnel[lead_type]), "online_big", "#2A9D8F", "offline", "#C8323F", "#C7CCD3")
+
+	column Canal = SWITCH(fct_seller_funnel[origin], "organic_search", "Recherche naturelle", "paid_search", "Recherche payante", "social", "Réseaux sociaux", "unknown", "Inconnue", "direct_traffic", "Accès direct", "email", "E-mail", "referral", "Recommandation", "other", "Autre", "display", "Bannières", "other_publicities", "Autres publicités", "Inconnue")
+		dataType: string
+		summarizeBy: none
+
+	column 'Type de lead' = SWITCH(fct_seller_funnel[lead_type], "online_big", "En ligne, gros", "online_medium", "En ligne, moyen", "online_small", "En ligne, petit", "online_beginner", "En ligne, débutant", "online_top", "En ligne, très gros", "industry", "Industriel", "offline", "Hors ligne", "unknown", "Inconnu", "other", "Autre", "Non renseigné")
+		dataType: string
+		summarizeBy: none
 
 	column mql_id
 		dataType: string
@@ -77,32 +89,27 @@ table fct_seller_funnel
 		summarizeBy: none
 		sourceColumn: lead_type
 
+	column in_order_sample
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: in_order_sample
+
 	column days_to_first_sale
 		dataType: int64
 		summarizeBy: none
 		sourceColumn: days_to_first_sale
 
-	column window_30_observed
-		dataType: boolean
+	column observed_days
+		dataType: int64
 		summarizeBy: none
-		sourceColumn: window_30_observed
-
-	column window_60_observed
-		dataType: boolean
-		summarizeBy: none
-		sourceColumn: window_60_observed
-
-	column window_90_observed
-		dataType: boolean
-		summarizeBy: none
-		sourceColumn: window_90_observed
+		sourceColumn: observed_days
 
 	partition fct_seller_funnel = m
 		mode: import
 		source =
 				let
 				    Source = Parquet.Document(File.Contents(DataFolder & "fct_seller_funnel.parquet")),
-				    Kept = Table.SelectColumns(Source, {"mql_id", "contact_month", "origin", "is_won", "won_at", "days_to_close", "seller_id", "business_segment", "lead_type", "days_to_first_sale", "window_30_observed", "window_60_observed", "window_90_observed"}),
-				    Typed = Table.TransformColumnTypes(Kept, {{"mql_id", type text}, {"contact_month", type date}, {"origin", type text}, {"is_won", type logical}, {"won_at", type datetime}, {"days_to_close", Int64.Type}, {"seller_id", type text}, {"business_segment", type text}, {"lead_type", type text}, {"days_to_first_sale", Int64.Type}, {"window_30_observed", type logical}, {"window_60_observed", type logical}, {"window_90_observed", type logical}})
+				    Kept = Table.SelectColumns(Source, {"mql_id", "contact_month", "origin", "is_won", "won_at", "days_to_close", "seller_id", "business_segment", "lead_type", "in_order_sample", "days_to_first_sale", "observed_days"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"mql_id", type text}, {"contact_month", type date}, {"origin", type text}, {"is_won", type logical}, {"won_at", type datetime}, {"days_to_close", Int64.Type}, {"seller_id", type text}, {"business_segment", type text}, {"lead_type", type text}, {"in_order_sample", type logical}, {"days_to_first_sale", Int64.Type}, {"observed_days", Int64.Type}})
 				in
 				    Typed

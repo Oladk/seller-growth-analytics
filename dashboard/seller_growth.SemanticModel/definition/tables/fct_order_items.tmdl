@@ -1,9 +1,6 @@
 table fct_order_items
 
-	measure 'Active sellers' = CALCULATE(DISTINCTCOUNT(fct_order_items[seller_id]), fct_order_items[is_valid_order] = TRUE())
-		formatString: #,0
-
-	measure 'Item GMV' = CALCULATE(SUM(fct_order_items[price]), fct_order_items[is_valid_order] = TRUE())
+	measure 'Vendeurs actifs' = CALCULATE(DISTINCTCOUNT(fct_order_items[seller_id]), fct_order_items[is_valid_order] = TRUE())
 		formatString: #,0
 
 	column order_id
@@ -39,12 +36,12 @@ table fct_order_items
 
 	column price
 		dataType: double
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: price
 
 	column freight_value
 		dataType: double
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: freight_value
 
 	partition fct_order_items = m

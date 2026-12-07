@@ -1,4 +1,4 @@
--- FACT: one row per item sold. This is the grain for anything "per seller".
+-- FAIT : une ligne par article vendu. C'est le grain de tout calcul « par vendeur ».
 CREATE OR REPLACE TABLE marts.fct_order_items AS
 SELECT
     i.order_id,

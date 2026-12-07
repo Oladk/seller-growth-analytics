@@ -1,31 +1,50 @@
 table fct_orders
 
-	measure 'Valid orders' = CALCULATE(COUNTROWS(fct_orders), fct_orders[is_valid_order] = TRUE())
+	measure Commandes = CALCULATE(COUNTROWS(fct_orders), fct_orders[is_valid_order] = TRUE())
 		formatString: #,0
 
 	measure GMV = CALCULATE(SUM(fct_orders[items_value]), fct_orders[is_valid_order] = TRUE())
 		formatString: #,0
 
-	measure 'Average basket' = DIVIDE([GMV], [Valid orders])
-		formatString: #,0.00
-
-	measure Buyers = CALCULATE(DISTINCTCOUNT(fct_orders[customer_unique_id]), fct_orders[is_valid_order] = TRUE())
+	measure 'Panier moyen' = DIVIDE([GMV], [Commandes])
 		formatString: #,0
 
-	measure 'Late delivery rate' = DIVIDE( CALCULATE(COUNTROWS(fct_orders), fct_orders[is_valid_order] = TRUE(), fct_orders[is_delivered] = TRUE(), fct_orders[is_late] = TRUE()), CALCULATE(COUNTROWS(fct_orders), fct_orders[is_valid_order] = TRUE(), fct_orders[is_delivered] = TRUE()) )
+	measure Acheteurs = CALCULATE(DISTINCTCOUNT(fct_orders[customer_unique_id]), fct_orders[is_valid_order] = TRUE())
+		formatString: #,0
+
+	measure 'Commandes livrées' = CALCULATE(COUNTROWS(fct_orders), fct_orders[is_valid_order] = TRUE(), fct_orders[is_delivered] = TRUE())
+		formatString: #,0
+
+	measure 'Livraisons en retard' = DIVIDE(CALCULATE([Commandes livrées], fct_orders[is_late] = TRUE()), [Commandes livrées])
 		formatString: 0.0%
 
-	measure 'Average review' = CALCULATE(AVERAGE(fct_orders[review_score]), fct_orders[is_valid_order] = TRUE())
+	measure 'Retard, États de 1 000 commandes ou plus' = IF([Commandes livrées] >= 1000, [Livraisons en retard])
+		formatString: 0.0%
+
+	measure 'Note moyenne' = CALCULATE(AVERAGE(fct_orders[review_score]), fct_orders[is_valid_order] = TRUE())
 		formatString: 0.00
 
-	measure 'Freight share' = DIVIDE( CALCULATE(SUM(fct_orders[freight_value]), fct_orders[is_valid_order] = TRUE()), CALCULATE(SUM(fct_orders[items_value]) + SUM(fct_orders[freight_value]), fct_orders[is_valid_order] = TRUE()) )
+	measure 'Part des frais de port' = DIVIDE(CALCULATE(SUM(fct_orders[freight_value]), fct_orders[is_valid_order] = TRUE()), CALCULATE(SUM(fct_orders[items_value]) + SUM(fct_orders[freight_value]), fct_orders[is_valid_order] = TRUE()))
 		formatString: 0.0%
 
-	measure 'Median hours to approval' = CALCULATE(MEDIAN(fct_orders[approval_hours]), fct_orders[is_valid_order] = TRUE())
+	measure 'Heures médianes avant approbation' = CALCULATE(MEDIAN(fct_orders[approval_hours]), fct_orders[is_valid_order] = TRUE())
 		formatString: #,0
 
-	measure 'Share of orders' = DIVIDE([Valid orders], CALCULATE([Valid orders], ALL(fct_orders[main_payment_type])))
+	measure 'Part des commandes' = DIVIDE([Commandes], CALCULATE([Commandes], ALL(fct_orders[Moyen de paiement])))
 		formatString: 0.0%
+
+	measure 'GMV par vendeur actif' = DIVIDE([GMV], [Vendeurs actifs])
+		formatString: #,0
+
+	measure 'Couleur retard' = IF([Livraisons en retard] > 1.5 * CALCULATE([Livraisons en retard], REMOVEFILTERS(dim_date), REMOVEFILTERS(fct_orders[customer_state])), "#C8323F", "#C7CCD3")
+
+	measure 'Couleur GMV par vendeur' = IF(MAX(dim_date[month]) >= DATE(2018, 1, 1) && [GMV par vendeur actif] < 0.9 * CALCULATE([GMV par vendeur actif], REMOVEFILTERS(dim_date), dim_date[month] = DATE(2018, 1, 1)), "#C8323F", "#C7CCD3")
+
+	measure 'Couleur approbation' = IF([Heures médianes avant approbation] > 24, "#C8323F", "#C7CCD3")
+
+	column 'Moyen de paiement' = SWITCH(fct_orders[main_payment_type], "credit_card", "Carte de crédit", "boleto", "Boleto", "voucher", "Bon d'achat", "debit_card", "Carte de débit", "Inconnu")
+		dataType: string
+		summarizeBy: none
 
 	column order_id
 		dataType: string
@@ -76,12 +95,12 @@ table fct_orders
 
 	column items_value
 		dataType: double
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: items_value
 
 	column freight_value
 		dataType: double
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: freight_value
 
 	column main_payment_type

@@ -1,14 +1,14 @@
--- Marketing qualified leads (MQL): sellers who showed interest through a landing page.
+-- Leads qualifiés par le marketing (MQL) : vendeurs intéressés via une page d'atterrissage.
 CREATE OR REPLACE VIEW staging.stg_mql AS
 SELECT
     mql_id,
     first_contact_date,
     landing_page_id,
-    COALESCE(origin, 'unknown') AS origin      -- 60 leads have no origin at all
+    COALESCE(origin, 'unknown') AS origin      -- 60 leads n'ont aucune origine
 FROM raw.marketing_qualified_leads;
 
--- Closed deals: leads who signed a contract. sdr = sales development rep (qualifies),
--- sr = sales rep (closes). Ids are anonymized in the source.
+-- Contrats signés : leads qui ont signé. sdr = commercial qui qualifie le lead,
+-- sr = commercial qui signe le contrat. Les identifiants sont anonymisés à la source.
 CREATE OR REPLACE VIEW staging.stg_closed_deals AS
 SELECT
     mql_id,

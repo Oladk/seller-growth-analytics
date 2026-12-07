@@ -1,4 +1,4 @@
--- DIMENSION: one row per real customer (customer_unique_id).
+-- DIMENSION : une ligne par client réel (customer_unique_id).
 CREATE OR REPLACE TABLE marts.dim_customer AS
 SELECT
     customer_unique_id,

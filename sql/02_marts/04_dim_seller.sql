@@ -1,4 +1,4 @@
--- DIMENSION: one row per seller, with sales history and, when available, how they were acquired.
+-- DIMENSION : une ligne par vendeur, avec son historique de ventes et, si disponible, son canal d'acquisition.
 CREATE OR REPLACE TABLE marts.dim_seller AS
 WITH sales AS (
     SELECT

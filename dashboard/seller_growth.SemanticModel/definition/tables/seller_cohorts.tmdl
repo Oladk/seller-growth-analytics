@@ -1,6 +1,6 @@
 table seller_cohorts
 
-	measure 'Seller retention' = DIVIDE(SUM(seller_cohorts[active_sellers]), SUM(seller_cohorts[cohort_size]))
+	measure 'Vendeurs encore actifs' = DIVIDE(SUM(seller_cohorts[active_sellers]), SUM(seller_cohorts[cohort_size]))
 		formatString: 0%
 
 	column cohort_month
@@ -35,6 +35,7 @@ table seller_cohorts
 				let
 				    Source = Parquet.Document(File.Contents(DataFolder & "seller_cohorts.parquet")),
 				    Kept = Table.SelectColumns(Source, {"cohort_month", "months_since_first_sale", "active_sellers", "cohort_size", "retention_pct"}),
-				    Typed = Table.TransformColumnTypes(Kept, {{"cohort_month", type date}, {"months_since_first_sale", Int64.Type}, {"active_sellers", Int64.Type}, {"cohort_size", Int64.Type}, {"retention_pct", type number}})
+				    Filtered = Table.SelectRows(Kept, each [cohort_month] > #date(2017, 1, 1) and [months_since_first_sale] >= 1 and [months_since_first_sale] <= 12),
+				    Typed = Table.TransformColumnTypes(Filtered, {{"cohort_month", type date}, {"months_since_first_sale", Int64.Type}, {"active_sellers", Int64.Type}, {"cohort_size", Int64.Type}, {"retention_pct", type number}})
 				in
 				    Typed

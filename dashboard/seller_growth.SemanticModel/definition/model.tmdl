@@ -1,5 +1,5 @@
 model Model
-	culture: en-US
+	culture: fr-FR
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	sourceQueryCulture: en-US
 	valueFilterBehavior: independent
@@ -23,4 +23,4 @@ ref table dim_date
 ref table seller_rfm
 ref table seller_cohorts
 
-ref cultureInfo en-US
+ref cultureInfo fr-FR

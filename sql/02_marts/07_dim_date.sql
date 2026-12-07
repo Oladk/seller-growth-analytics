@@ -1,4 +1,4 @@
--- DIMENSION: calendar, one row per day, used by the dashboard.
+-- DIMENSION : calendrier, une ligne par jour, utilisé par le tableau de bord.
 CREATE OR REPLACE TABLE marts.dim_date AS
 SELECT
     CAST(d AS DATE)                                   AS date,

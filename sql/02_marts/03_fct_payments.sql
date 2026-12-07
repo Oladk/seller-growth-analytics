@@ -1,4 +1,4 @@
--- FACT: one row per payment, with the order context needed for the payment mix.
+-- FAIT : une ligne par paiement, avec le contexte de la commande utile au mix des paiements.
 CREATE OR REPLACE TABLE marts.fct_payments AS
 SELECT
     p.order_id,

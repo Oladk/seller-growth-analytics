@@ -1,5 +1,5 @@
--- RAW LAYER: load the CSV exports as they are, with explicit types.
--- No cleaning here. If a file changes shape, this step fails instead of guessing.
+-- COUCHE BRUTE : chargement des exports CSV tels quels, avec des types explicites.
+-- Aucun nettoyage ici. Si un fichier change de format, cette étape échoue au lieu de deviner.
 CREATE SCHEMA IF NOT EXISTS raw;
 
 CREATE OR REPLACE TABLE raw.orders AS

@@ -1,5 +1,5 @@
--- FACT: one row per order, with value, payment, delivery and review in one place.
--- Items and payments are aggregated to the order BEFORE joining, so nothing is double counted.
+-- FAIT : une ligne par commande, avec valeur, paiement, livraison et avis au même endroit.
+-- Articles et paiements sont agrégés par commande AVANT la jointure : rien n'est compté deux fois.
 CREATE SCHEMA IF NOT EXISTS marts;
 
 CREATE OR REPLACE TABLE marts.fct_orders AS
@@ -23,7 +23,7 @@ payments AS (
     GROUP BY order_id
 ),
 main_payment AS (
-    -- the payment method that covered the largest part of the order
+    -- le moyen de paiement qui a couvert la plus grande part de la commande
     SELECT order_id, payment_type AS main_payment_type
     FROM (
         SELECT order_id, payment_type,
@@ -56,10 +56,10 @@ SELECT
     r.review_score,
     DATE_DIFF('hour', o.purchased_at, o.approved_at)                   AS approval_hours,
     DATE_DIFF('day', o.purchased_at, o.delivered_at)                   AS delivery_days,
-    -- positive = delivered after the date promised to the customer
+    -- positif = livré après la date promise au client
     DATE_DIFF('day', CAST(o.estimated_delivery_at AS DATE), CAST(o.delivered_at AS DATE)) AS delay_days,
     CAST(o.delivered_at AS DATE) > CAST(o.estimated_delivery_at AS DATE) AS is_late,
-    -- 1 for the customer's first order, 2 for the second, and so on
+    -- 1 pour la première commande du client, 2 pour la deuxième, etc.
     ROW_NUMBER() OVER (PARTITION BY c.customer_unique_id ORDER BY o.purchased_at, o.order_id) AS customer_order_number
 FROM staging.stg_orders AS o
 JOIN staging.stg_customers AS c USING (customer_id)

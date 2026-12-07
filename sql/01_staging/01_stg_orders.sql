@@ -1,4 +1,4 @@
--- One row per order. Adds the flags used in every analysis.
+-- Une ligne par commande. Ajoute les indicateurs utilisés dans toutes les analyses.
 CREATE OR REPLACE VIEW staging.stg_orders AS
 SELECT
     order_id,
@@ -10,7 +10,7 @@ SELECT
     order_delivered_customer_date                     AS delivered_at,
     order_estimated_delivery_date                     AS estimated_delivery_at,
     CAST(DATE_TRUNC('month', order_purchase_timestamp) AS DATE) AS purchase_month,
-    -- canceled and unavailable orders never generate revenue
+    -- les commandes annulées ou indisponibles ne rapportent jamais de chiffre d'affaires
     order_status NOT IN ('canceled', 'unavailable')   AS is_valid_order,
     order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL AS is_delivered
 FROM raw.orders;

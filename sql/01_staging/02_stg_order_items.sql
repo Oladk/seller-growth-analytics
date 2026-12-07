@@ -1,4 +1,4 @@
--- One row per item in an order. An order with 3 items has 3 rows.
+-- Une ligne par article d'une commande. Une commande de 3 articles a 3 lignes.
 CREATE OR REPLACE VIEW staging.stg_order_items AS
 SELECT
     order_id,

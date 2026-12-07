@@ -43,7 +43,7 @@ table dim_seller
 
 	column gmv
 		dataType: double
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: gmv
 
 	partition dim_seller = m

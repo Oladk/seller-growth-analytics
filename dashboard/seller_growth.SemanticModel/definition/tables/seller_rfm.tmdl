@@ -1,19 +1,18 @@
 table seller_rfm
 
-	measure Sellers = COUNTROWS(seller_rfm)
+	measure Vendeurs = COUNTROWS(seller_rfm)
 		formatString: #,0
 
-	measure 'Share of sellers' = DIVIDE(COUNTROWS(seller_rfm), CALCULATE(COUNTROWS(seller_rfm), ALL(seller_rfm)))
+	measure 'Part des vendeurs' = DIVIDE(COUNTROWS(seller_rfm), CALCULATE(COUNTROWS(seller_rfm), ALL(seller_rfm)))
 		formatString: 0.0%
 
-	measure 'Share of GMV' = DIVIDE(SUM(seller_rfm[monetary]), CALCULATE(SUM(seller_rfm[monetary]), ALL(seller_rfm)))
+	measure 'Part du GMV' = DIVIDE(SUM(seller_rfm[monetary]), CALCULATE(SUM(seller_rfm[monetary]), ALL(seller_rfm)))
 		formatString: 0.0%
 
-	measure 'Median days since last sale' = MEDIAN(seller_rfm[recency_days])
+	measure 'Jours médians depuis la dernière vente' = MEDIAN(seller_rfm[recency_days])
 		formatString: #,0
 
-	measure 'Median orders' = MEDIAN(seller_rfm[frequency])
-		formatString: #,0
+	measure 'Couleur segment' = SWITCH(SELECTEDVALUE(seller_rfm[segment]), "1. Meilleurs vendeurs", "#2A9D8F", "4. À risque", "#C8323F", "#C7CCD3")
 
 	column seller_id
 		dataType: string
@@ -32,7 +31,7 @@ table seller_rfm
 
 	column monetary
 		dataType: double
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: monetary
 
 	column r_score

@@ -1,6 +1,6 @@
 table fct_payments
 
-	measure 'Payment value' = CALCULATE(SUM(fct_payments[payment_value]), fct_payments[is_valid_order] = TRUE())
+	measure 'Montant payé' = CALCULATE(SUM(fct_payments[payment_value]), fct_payments[is_valid_order] = TRUE())
 		formatString: #,0
 
 	column order_id
@@ -25,7 +25,7 @@ table fct_payments
 
 	column payment_value
 		dataType: double
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: payment_value
 
 	column purchase_month
