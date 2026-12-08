@@ -2,6 +2,8 @@
 
 **La question de la direction :** la place de marché paie pour attirer de petits vendeurs et les fait signer. Les vendeurs signés vendent-ils vite, d'où viennent les bons vendeurs, et pourquoi le volume d'affaires (GMV) ne progresse plus en 2018 ?
 
+*Pressé ? La [fiche d'une page](docs/fiche_1_page.md) résume le projet en 2 minutes.*
+
 Ce dépôt y répond à partir des exports bruts d'une place de marché brésilienne (environ 100 000 commandes et 8 000 leads vendeurs) : un entrepôt SQL, une extraction SQL par question, puis l'analyse en Python dans neuf notebooks.
 
 Constat principal : parmi les vendeurs signés qui vendent, un sur trois seulement fait sa première vente observée dans les 30 jours (34,2 %, médiane 46,5 jours). Et en 2018, les vendeurs actifs augmentent de 31 % pendant que les acheteurs baissent de 10 % : le GMV par vendeur actif baisse de 31 %.
